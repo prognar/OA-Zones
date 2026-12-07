@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OA Zone Alignment Manager v9</title>
+<title>OA Zone Alignment Manager v10</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <style>
@@ -106,7 +106,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
 <div id="app">
   <div id="progress-wrap"><div id="progress-bar"></div></div>
   <div id="topbar">
-    <h1>OA Zone Alignment v9</h1>
+    <h1>OA Zone Alignment v10</h1>
     <div class="stats">
       <span class="st">Stores: <b id="total-stores">0</b></span>
       <span class="st">Assigned: <b id="assigned-count">0</b></span>
@@ -114,12 +114,14 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
       <span class="st"><span id="over-under"></span></span>
     </div>
     <div id="mode-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
+      <button class="topbtn" id="mode-btn-15" onclick="switchMode(15)" style="border:0;border-radius:0">15 Zones</button>
       <button class="topbtn" id="mode-btn-24" onclick="switchMode(24)" style="border:0;border-radius:0;background:#1a6b3c">24 Zones</button>
       <button class="topbtn" id="mode-btn-50" onclick="switchMode(50)" style="border:0;border-radius:0">50 Zones</button>
     </div>
     <div id="config-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
       <button class="topbtn" id="cfg-btn-original" onclick="switchConfig('original')" style="border:0;border-radius:0;background:#1a6b3c">Option 1</button>
       <button class="topbtn" id="cfg-btn-experimental" onclick="switchConfig('experimental')" style="border:0;border-radius:0">Option 2</button>
+      <button class="topbtn" id="cfg-btn-opt3" onclick="switchConfig('opt3')" style="border:0;border-radius:0;display:none" title="50-zone only - new centroid set from OAs.xlsx '50 Zone Final'">Option 3</button>
     </div>
     <button class="topbtn primary" onclick="activateAllPending()" title="Activate all 24 zones">▶ Activate All</button>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa">
@@ -325,6 +327,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
 <script src="new_zones_50.js"></script>
 <script src="opt1_zones_50.js"></script>
 <script src="perf_zones_50.js"></script>
+<script src="opt3_zones_50.js"></script>
 <script src="zones_15.js"></script>
 <script>
 // ===== OA DATA =====
@@ -340,7 +343,7 @@ const OAS = [
   {name:"Derron Spencer",lat:35.834247,lon:-78.66652},
   {name:"Finley Klement",lat:39.09098,lon:-94.61312},
   {name:"Sergio Villasenor",lat:41.99889,lon:-87.64737},
-  {name:"Cellesha Steel",lat:47.44035,lon:-122.30552},
+  {name:"OPEN - Pac NW",lat:47.44035,lon:-122.30552},
   {name:"Tim King",lat:40.747255,lon:-73.63967},
   {name:"Michael Grant",lat:36.176553,lon:-86.877755},
   {name:"Paul Inacio",lat:30.432131,lon:-87.218094}
@@ -375,24 +378,24 @@ const ZONE_DATA_24 = [
   {name:"OH Valley West", oa:"Sarah Heitz", region:"East", fop:"Kelly Sharpe"},
   {name:"North Texas", oa:"Danielle Hudson", region:"West", fop:"Noel Pelayo"},
   {name:"Houston/SE Texas", oa:"AKM Shaju", region:"West", fop:"Noel Pelayo"},
-  {name:"Florida Gulf", oa:"Dustin Patton", region:"East", fop:"Fern Reyes"},
-  {name:"Deep South", oa:"Jesse White", region:"East", fop:"Fern Reyes"},
+  {name:"Florida Gulf", oa:"Dustin Patton", region:"East", fop:"Fernando Reyes"},
+  {name:"Deep South", oa:"Jesse White", region:"East", fop:"Fernando Reyes"},
   {name:"OH Valley East", oa:"Kathleen Basbagill", region:"East", fop:"Kelly Sharpe"},
   {name:"Carolinas East", oa:"Derron Spencer", region:"East", fop:"Kelly Sharpe"},
   {name:"Central Plains", oa:"Finley Klement", region:"West", fop:"Noel Pelayo"},
   {name:"Upper Midwest", oa:"Sergio Villasenor", region:"East", fop:"Kelly Sharpe"},
-  {name:"Pacific Northwest", oa:"Cellesha Steel", region:"West", fop:"Jake Stubblefield"},
+  {name:"Pacific Northwest", oa:"OPEN - Pac NW", region:"West", fop:"Jake Stubblefield"},
   {name:"Northeast Metro", oa:"Tim King", region:"East", fop:"Kelly Sharpe"},
-  {name:"Mid-South", oa:"Michael Grant", region:"East", fop:"Fern Reyes"},
+  {name:"Mid-South", oa:"Michael Grant", region:"East", fop:"Fernando Reyes"},
   {name:"Gulf Coast", oa:"Paul Inacio", region:"West", fop:"Noel Pelayo"},
   {name:"Mountain West/Denver", oa:"Emily Curry", region:"West", fop:"Jake Stubblefield"},
   {name:"Northern California", oa:"TBD", region:"West", fop:"Jake Stubblefield"},
   {name:"San Antonio/W Texas", oa:"TBD", region:"West", fop:"Noel Pelayo"},
   {name:"Oklahoma North", oa:"TBD", region:"West", fop:"Noel Pelayo"},
-  {name:"Missouri/Illinois", oa:"Stanton Hughes", region:"East", fop:"Fern Reyes"},
+  {name:"Missouri/Illinois", oa:"Stanton Hughes", region:"East", fop:"Fernando Reyes"},
   {name:"Northern Plains", oa:"TBD", region:"West", fop:"Jake Stubblefield"},
-  {name:"Jacksonville/N Florida", oa:"Vic Vieira", region:"East", fop:"Fern Reyes"},
-  {name:"Carolinas West", oa:"TBD", region:"East", fop:"Fern Reyes"},
+  {name:"Jacksonville/N Florida", oa:"Victoria Vieira", region:"East", fop:"Fernando Reyes"},
+  {name:"Carolinas West", oa:"TBD", region:"East", fop:"Fernando Reyes"},
   {name:"Appalachia/PA", oa:"TBD", region:"East", fop:"Kelly Sharpe"}
 ];
 const zoneColors24 = [
@@ -404,31 +407,35 @@ let ZONE_DATA = ZONE_DATA_24;
 let zoneColors = zoneColors24;
 let TBH_INIT = TBH_INIT_24;
 
-// ===== EXPERIMENTAL CONFIG (anchor experiment: toggled via topbar) =====
-// Keep all zone indexes identical to the original 24. Only re-anchor / rename:
-//   3  North Texas/Texas North/Oklahoma  -> DFW West (anchor Fort Worth)
-//  17  San Antonio/W Texas               -> Austin (anchor Austin)
-//  18  Oklahoma North                    -> DFW East (anchor Dallas)
-//  23  Appalachia/PA                     -> DC/Baltimore (anchor Washington DC)
+// ===== EXPERIMENTAL CONFIG (Option 2 / Manual — real roster per OAs.xlsx) =====
+// Keep all zone indexes identical to the original 24. Only re-anchor/rename zone 3
+// (North Texas/Texas North/Oklahoma -> DFW West, anchor Fort Worth) and fill the
+// new-hire OA names for zones 15-23 from the authoritative OAs.xlsx roster.
+// "OPEN - ..." marks a zone xlsx still shows as an unfilled requisition.
 const ZONE_DATA_EXP = ZONE_DATA_24.map((z, i) => {
   if (i === 3)  return {name:"DFW West", oa:"Danielle Hudson", region:"West", fop:"Noel Pelayo"};
-  if (i === 17) return {name:"Austin", oa:"TBD", region:"West", fop:"Noel Pelayo"};
-  if (i === 18) return {name:"DFW East", oa:"TBD", region:"West", fop:"Noel Pelayo"};
-  if (i === 23) return {name:"DC/Baltimore", oa:"TBD", region:"East", fop:"Kelly Sharpe"};
+  if (i === 16) return {...z, oa:"OPEN - NorCal"};
+  if (i === 17) return {...z, oa:"Rick Torres"};
+  if (i === 18) return {...z, oa:"Michael Waki"};
+  if (i === 20) return {...z, oa:"Sidney Sohre"};
+  if (i === 22) return {...z, oa:"Drea Fallin"};
+  if (i === 23) return {...z, oa:"OPEN - Appalachia"};
   return {...z};
 });
 
 // Experimental TBH anchor locations
+// Anchor coordinates per the authoritative roster in OAs.xlsx (OA's actual home
+// lat/lon where given; falls back to a city-center guess where xlsx leaves it blank).
 const TBH_INIT_EXP = [
-  {name:"Denver (TBH)",lat:39.7392,lon:-104.9903},
+  {name:"Denver (TBH)",lat:39.856151,lon:-104.672661},
   {name:"Sacramento (TBH)",lat:38.5816,lon:-121.4944},
-  {name:"Austin (TBH)",lat:30.2672,lon:-97.7431},
+  {name:"San Antonio (TBH)",lat:29.4241,lon:-98.4936},
   {name:"Dallas (TBH)",lat:32.7767,lon:-96.7970},
-  {name:"St. Louis (TBH)",lat:38.627,lon:-90.1994},
-  {name:"Minneapolis (TBH)",lat:44.9759,lon:-93.2730},
-  {name:"Jacksonville (TBH)",lat:30.3322,lon:-81.6557},
-  {name:"Charlotte (TBH)",lat:35.2271,lon:-80.8431},
-  {name:"Washington DC (TBH)",lat:38.9072,lon:-77.0369}
+  {name:"St. Louis (TBH)",lat:38.748358,lon:-90.370612},
+  {name:"Minneapolis (TBH)",lat:44.883872,lon:-93.223182},
+  {name:"Jacksonville (TBH)",lat:30.491552,lon:-81.68458},
+  {name:"Charlotte (TBH)",lat:35.21461,lon:-80.942141},
+  {name:"Washington DC (TBH)",lat:38.898553,lon:-77.024883}
 ];
 
 // TBH zone display names, per config (indices 15-23)
@@ -443,16 +450,19 @@ const TBH_ZONES_ORIG = [
   { idx: 22, name: 'Carolinas West', oa: 'TBD' },
   { idx: 23, name: 'Appalachia/PA', oa: 'TBD' }
 ];
+// Option 2 (Manual) zone roster — OA names per the live AXC1195.ZONE_OA_MAP_24
+// (Snowflake), the authoritative "latest assignments" source. "OPEN - ..."
+// entries are zones that table lists with OA = 'Open' (unfilled requisition).
 const TBH_ZONES_EXP = [
   { idx: 15, name: 'Mountain West/Denver', oa: 'Emily Curry' },
-  { idx: 16, name: 'Northern California', oa: 'TBD' },
-  { idx: 17, name: 'Austin', oa: 'TBD' },
-  { idx: 18, name: 'DFW East', oa: 'TBD' },
+  { idx: 16, name: 'Northern California', oa: 'OPEN - NorCal' },
+  { idx: 17, name: 'San Antonio/W Texas', oa: 'Rick Torres' },
+  { idx: 18, name: 'DFW East', oa: 'Michael Waki' },
   { idx: 19, name: 'Missouri/Illinois', oa: 'Stanton Hughes' },
-  { idx: 20, name: 'Northern Plains', oa: 'TBD' },
+  { idx: 20, name: 'Northern Plains', oa: 'Sidney Sohre' },
   { idx: 21, name: 'Jacksonville/N Florida', oa: 'Victoria Vieira' },
-  { idx: 22, name: 'Carolinas West', oa: 'TBD' },
-  { idx: 23, name: 'DC/Baltimore', oa: 'TBD' }
+  { idx: 22, name: 'Carolinas West', oa: 'Drea Fallin' },
+  { idx: 23, name: 'Appalachia/PA', oa: 'OPEN - Appalachia' }
 ];
 
 // Active config state: 'original' | 'experimental'
@@ -486,6 +496,17 @@ const ZONE_CONFIGS = {
     savedStoreZone: null, savedTbhLocs: null
   }
 };
+
+// Default the 24-zone view to Option 2 on load.
+ACTIVE_CONFIG = 'experimental';
+{
+  const defCfg = ZONE_CONFIGS[ACTIVE_CONFIG];
+  ZONE_DATA = defCfg.zoneData;
+  TBH_INIT = defCfg.tbhInit;
+  TBH_ZONES_24 = defCfg.tbhZones;
+  keepTogetherDmas = defCfg.keepTogetherDmas || [];
+  boundaryOverrides = defCfg.boundaryOverrides || [];
+}
 
 const MAJOR_CITIES = [
   {name:"Seattle",lat:47.6062,lon:-122.3321},{name:"Portland",lat:45.5152,lon:-122.6784},
@@ -573,7 +594,22 @@ function buildZoneData50Perf() {
 function buildTbhInit50Perf() {
   return TBH_INIT_EXP.concat(typeof NEW_TBH_LOCS_50_PERF !== 'undefined' ? NEW_TBH_LOCS_50_PERF : []);
 }
+// Option 3: new centroid set from OAs.xlsx "50 Zone Final" (gen_opt3_50.py ->
+// opt3_zones_50.js). Zones 0-14 are still the 15 named OAs at their real coords
+// (OAS[]); zones 15-49 are Option 3's own new-hire + newer-OA anchors.
+function buildZoneData50Opt3() {
+  return (typeof OPT3_ZONE_DEFS_50 !== 'undefined') ? OPT3_ZONE_DEFS_50.map(z => ({name: z.name, oa: z.oa, region: z.region, fop: z.fop})) : [];
+}
+function buildTbhInit50Opt3() {
+  return (typeof OPT3_TBH_LOCS_50 !== 'undefined') ? OPT3_TBH_LOCS_50.map(x => ({...x})) : [];
+}
 function getTarget50Zone(storeId) {
+  if (ACTIVE_CONFIG === 'opt3') {
+    if (typeof OPT3_ZONES_50 !== 'undefined' && OPT3_ZONES_50[storeId] !== undefined) {
+      return OPT3_ZONES_50[storeId];
+    }
+    return -1;
+  }
   if (ACTIVE_CONFIG === 'experimental') {
     if (typeof OPTION2_ZONES_50_PERF !== 'undefined' && OPTION2_ZONES_50_PERF[storeId] !== undefined) {
       return OPTION2_ZONES_50_PERF[storeId];
@@ -609,6 +645,7 @@ function buildMode50() {
     numZones: 50, tbhCount: 35,
     zoneData: buildZoneData50(), tbhInit: buildTbhInit50(),
     zoneDataPerf: buildZoneData50Perf(), tbhInitPerf: buildTbhInit50Perf(),
+    zoneDataOpt3: buildZoneData50Opt3(), tbhInitOpt3: buildTbhInit50Opt3(),
     zoneColors: zoneColors50,
     targetMin: 70, targetMax: 115, strongBonus: 20,
     storeZone: null, tbhLocs: null,
@@ -617,6 +654,13 @@ function buildMode50() {
 }
 
 const MODES = {
+  15: {
+    numZones: 15, tbhCount: 0,
+    zoneData: ZONE_DATA_24.slice(0, 15), tbhInit: [], zoneColors: zoneColors24.slice(0, 15),
+    targetMin: 240, targetMax: 400, strongBonus: 60,
+    storeZone: null,
+    hasGroundTruth: true
+  },
   24: {
     numZones: 24, tbhCount: 9,
     zoneData: ZONE_DATA_24, tbhInit: TBH_INIT_24, zoneColors: zoneColors24,
@@ -636,12 +680,16 @@ function switchMode(mode) {
   cur.tbhLocs = tbhLocs;
 
   CURRENT_MODE = mode;
+  // 24-zone mode only offers Option 2; 50-zone mode only offers Option 3.
+  if (mode === 24) ACTIVE_CONFIG = 'experimental';
+  else if (mode === 50) ACTIVE_CONFIG = 'opt3';
   const m = MODES[mode];
   NUM_ZONES = m.numZones;
   TBH_COUNT = m.tbhCount;
   const usePerf = (mode === 50 && ACTIVE_CONFIG === 'experimental');
-  ZONE_DATA = usePerf ? m.zoneDataPerf : m.zoneData;
-  const chosenTbhInit = usePerf ? m.tbhInitPerf : m.tbhInit;
+  const useOpt3 = (mode === 50 && ACTIVE_CONFIG === 'opt3');
+  ZONE_DATA = useOpt3 ? m.zoneDataOpt3 : (usePerf ? m.zoneDataPerf : m.zoneData);
+  const chosenTbhInit = useOpt3 ? m.tbhInitOpt3 : (usePerf ? m.tbhInitPerf : m.tbhInit);
   zoneColors = m.zoneColors;
   tbhLocs = chosenTbhInit.map(x => ({...x}));
   m.tbhLocs = tbhLocs;
@@ -655,6 +703,11 @@ function switchMode(mode) {
       storeZone[i] = getTarget50Zone(STORES[i].id);
     }
     activeZones = new Set(Array.from({length: 50}, (_, i) => i));
+  } else if (mode === 15) {
+    for (let i = 0; i < STORES.length; i++) {
+      storeZone[i] = getTarget15Zone(STORES[i].id);
+    }
+    activeZones = new Set(Array.from({length: 15}, (_, i) => i));
   } else {
     for (let i = 0; i < STORES.length; i++) {
       storeZone[i] = getTarget24Zone(STORES[i].id);
@@ -671,28 +724,38 @@ function switchMode(mode) {
   rebuildMarkers();
   render();
   renderTransitionTable();
-  toast(`Switched to ${NUM_ZONES}-zone ${NUM_ZONES === 50 ? (usePerf ? '(Performance)' : '(Geographic)') : 'view'}`);
+  const modeLabel = mode === 50 ? (useOpt3 ? '(Option 3)' : (usePerf ? '(Performance)' : '(Geographic)')) : (mode === 15 ? '(1:1 historical)' : '');
+  toast(`Switched to ${NUM_ZONES}-zone ${modeLabel} view`);
 }
 
 // ===== OPTION 1 vs OPTION 2 TOGGLE (per mode) =====
 // 24 zones: Option 1 = Original, Option 2 = Manual.
 // 50 zones: Option 1 = Geographic, Option 2 = Performance.
 function optionLabel(mode, config) {
-  if (mode === 50) return config === 'experimental' ? 'Option 2 · Performance' : 'Option 1 · Geographic';
+  if (mode === 15) return config === 'experimental' ? 'Option 2' : 'Option 1';
+  if (mode === 50) {
+    if (config === 'opt3') return 'Option 3';
+    return config === 'experimental' ? 'Option 2 · Performance' : 'Option 1 · Geographic';
+  }
   return config === 'experimental' ? 'Option 2 · Manual' : 'Option 1 · Original';
 }
 
 function switchConfig(name) {
   if (name === ACTIVE_CONFIG) return;
-  if (!ZONE_CONFIGS[name]) return;
+  if (CURRENT_MODE === 24 && name !== 'experimental') return; // 24-zone mode only offers Option 2
+  if (CURRENT_MODE === 50 && name !== 'opt3') return; // 50-zone mode only offers Option 3
+  if (name === 'opt3' && CURRENT_MODE !== 50) return; // Option 3 only exists in 50-zone mode
+  if (name !== 'opt3' && !ZONE_CONFIGS[name]) return;
+  if (CURRENT_MODE === 15) return; // 15-zone view is a single historical alignment
   ACTIVE_CONFIG = name;
 
   if (CURRENT_MODE === 50) {
-    // Swap the 50-zone Option 1/2 data in place (no mode change).
+    // Swap the 50-zone Option 1/2/3 data in place (no mode change).
     const m = MODES[50];
     const usePerf = (name === 'experimental');
-    ZONE_DATA = usePerf ? m.zoneDataPerf : m.zoneData;
-    TBH_INIT = usePerf ? m.tbhInitPerf : m.tbhInit;
+    const useOpt3 = (name === 'opt3');
+    ZONE_DATA = useOpt3 ? m.zoneDataOpt3 : (usePerf ? m.zoneDataPerf : m.zoneData);
+    TBH_INIT = useOpt3 ? m.tbhInitOpt3 : (usePerf ? m.tbhInitPerf : m.tbhInit);
     keepTogetherDmas = [];
     boundaryOverrides = [];
     protectedStores = new Set();
@@ -709,7 +772,7 @@ function switchConfig(name) {
     rebuildMarkers();
     render();
     renderTransitionTable();
-    toast(`Switched to 50-zone ${usePerf ? 'Performance' : 'Geographic'} zones`);
+    toast(`Switched to 50-zone ${useOpt3 ? 'Option 3' : (usePerf ? 'Performance' : 'Geographic')} zones`);
     return;
   }
 
@@ -749,6 +812,7 @@ function switchConfig(name) {
 function updateConfigUI() {
   const oBtn = document.getElementById('cfg-btn-original');
   const eBtn = document.getElementById('cfg-btn-experimental');
+  const o3Btn = document.getElementById('cfg-btn-opt3');
   if (oBtn && eBtn) {
     const on = 'background:#1a6b3c;border-color:#2a8b4c;color:#fff';
     const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
@@ -756,14 +820,35 @@ function updateConfigUI() {
     eBtn.textContent = optionLabel(CURRENT_MODE, 'experimental');
     oBtn.style.cssText = ACTIVE_CONFIG === 'original' ? on : off;
     eBtn.style.cssText = ACTIVE_CONFIG === 'experimental' ? on : off;
+    // Option 1 is retired: 24-zone mode only offers Option 2, 50-zone mode
+    // only offers Option 3. Keep both buttons for the 15-zone historical view.
+    oBtn.style.display = (CURRENT_MODE === 24 || CURRENT_MODE === 50) ? 'none' : '';
+    eBtn.style.display = CURRENT_MODE === 50 ? 'none' : '';
   }
-  const m24 = document.getElementById('mode-btn-24');
-  const m50 = document.getElementById('mode-btn-50');
-  if (m24 && m50) {
+  if (o3Btn) {
     const on = 'background:#1a6b3c;border-color:#2a8b4c;color:#fff';
     const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
+    o3Btn.textContent = optionLabel(CURRENT_MODE, 'opt3');
+    o3Btn.style.cssText = ACTIVE_CONFIG === 'opt3' ? on : off;
+    o3Btn.style.display = CURRENT_MODE === 50 ? '' : 'none';
+  }
+  const m15 = document.getElementById('mode-btn-15');
+  const m24 = document.getElementById('mode-btn-24');
+  const m50 = document.getElementById('mode-btn-50');
+  if (m15 && m24 && m50) {
+    const on = 'background:#1a6b3c;border-color:#2a8b4c;color:#fff';
+    const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
+    m15.style.cssText = CURRENT_MODE === 15 ? on : off;
     m24.style.cssText = CURRENT_MODE === 24 ? on : off;
     m50.style.cssText = CURRENT_MODE === 50 ? on : off;
+  }
+  const oBtnEl = document.getElementById('cfg-btn-original');
+  const eBtnEl = document.getElementById('cfg-btn-experimental');
+  if (oBtnEl && eBtnEl) {
+    oBtnEl.disabled = CURRENT_MODE === 15;
+    eBtnEl.disabled = CURRENT_MODE === 15;
+    oBtnEl.style.opacity = eBtnEl.style.opacity = CURRENT_MODE === 15 ? '0.4' : '1';
+    oBtnEl.style.cursor = eBtnEl.style.cursor = CURRENT_MODE === 15 ? 'not-allowed' : 'pointer';
   }
   const t24 = document.getElementById('cfg-tab-24');
   const t50 = document.getElementById('cfg-tab-50');
@@ -804,6 +889,15 @@ function getTarget24Zone(storeId) {
   }
   if (typeof INITIAL_ZONES_24 !== 'undefined' && INITIAL_ZONES_24[storeId] !== undefined) {
     return INITIAL_ZONES_24[storeId];
+  }
+  return -1;
+}
+
+// 15-zone view: the historical pre-expansion alignment (15 real OAs, no TBH),
+// loaded from 'Alignments - 15 zones.csv' via zones_15.js (ZONES_15).
+function getTarget15Zone(storeId) {
+  if (typeof ZONES_15 !== 'undefined' && ZONES_15[storeId] !== undefined) {
+    return ZONES_15[storeId];
   }
   return -1;
 }
@@ -1093,6 +1187,22 @@ function zoneName(z) {
   if (z >= 15 && z < NUM_ZONES && ZONE_DATA[z] && ZONE_DATA[z].name) return ZONE_DATA[z].name;
   if (z < OA_COUNT) return OAS[z].name;
   return tbhLocs[z - OA_COUNT].name;
+}
+
+// Zone indices 0..NUM_ZONES-1, sorted alphabetically by display name - used
+// everywhere a dropdown or card list should read alphabetically instead of by
+// the underlying (fixed, historical) zone-index order.
+function sortedZoneIndices() {
+  return Array.from({length: NUM_ZONES}, (_, i) => i).sort((a, b) => zoneName(a).localeCompare(zoneName(b)));
+}
+
+// Smallest zone-count tier (15/24/50) this zone index belongs to, for the
+// card badge: zones 0-14 exist in every mode, 15-23 exist in 24- and 50-zone
+// mode, 24-49 exist only in 50-zone mode.
+function zoneTier(z) {
+  if (z < 15) return 15;
+  if (z < 24) return 24;
+  return 50;
 }
 
 function zoneOa(z) {
@@ -2240,8 +2350,8 @@ function renderZoneCards() {
     if (z >= 0 && z < NUM_ZONES) zoneSis[z].push(i);
   }
   let html = '';
-  
-  for (let z = 0; z < NUM_ZONES; z++) {
+
+  for (const z of sortedZoneIndices()) {
     const c = counts[z];
     const zMax = getTargetMax(z);
     const stats = zoneStats(z);
@@ -2263,6 +2373,7 @@ function renderZoneCards() {
     html += `<div class="zone-card${dimCls}" onclick="showZoneDetail(${z})" style="border-left:3px solid ${color}">
       <div class="zhdr">
         <span class="zname">${zoneName(z)}</span>
+        <span class="ztier" title="Smallest zone-count mode this zone belongs to" style="font-size:9px;padding:1px 4px;border-radius:3px;background:#2a2a3e;color:#8cf;margin-left:3px">${zoneTier(z)}</span>
         ${z < OA_COUNT ? `<span class="zlock" onclick="event.stopPropagation();toggleDmaLock(${z})" style="cursor:pointer;font-size:10px;margin-left:2px">${lockOn ? '🔒' : '🔓'}</span>` : ''}
         <span class="zcount">${c}</span>
       </div>
@@ -2283,7 +2394,7 @@ function updateStats() {
   for (let i = 0; i < storeZone.length; i++) if (storeZone[i] >= 0) assigned++;
   document.getElementById('total-stores').textContent = STORES.length;
   document.getElementById('assigned-count').textContent = assigned;
-  
+
   const counts = zoneCounts();
   // Count locked DMA stores (in soft mode, only those the OA keeps, i.e. zone <= target max)
   let lockedCount = 0;
@@ -2633,10 +2744,10 @@ function renderAreaDetail() {
     ap.innerHTML = sis.length ? perfSummaryHTML(pf) : '';
   }
   
-  // Populate zone dropdown
+  // Populate zone dropdown (alphabetical)
   const sel = document.getElementById('area-move-zone');
   sel.innerHTML = '';
-  for (let z = 0; z < NUM_ZONES; z++) {
+  for (const z of sortedZoneIndices()) {
     sel.innerHTML += `<option value="${z}">${zoneName(z)}</option>`;
   }
   
@@ -2687,7 +2798,7 @@ function populateSGFilter() {
   const sel = document.getElementById('sg-zone-filter');
   const cur = sel.value;
   sel.innerHTML = '<option value="-1">All Zones</option>';
-  for (let z = 0; z < NUM_ZONES; z++) {
+  for (const z of sortedZoneIndices()) {
     sel.innerHTML += `<option value="${z}">${zoneName(z)}</option>`;
   }
   sel.value = cur;
