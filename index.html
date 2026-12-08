@@ -2967,7 +2967,7 @@ function exportOa(z) {
 }
 
 function exportCSV() {
-  const header = ['STORE_ID','ZONE_NAME','OA','DMA','FRANCHISEE','REGION','AREA','LAT','LON'];
+  const header = ['STORE_ID','ZONE_NAME','OA','FOP','DMA','FRANCHISEE','REGION','AREA','LAT','LON'];
   let csv = header.join(',') + '\n';
   for (let i = 0; i < STORES.length; i++) {
     const s = STORES[i];
@@ -2976,6 +2976,7 @@ function exportCSV() {
       s.id,
       z >= 0 ? zoneName(z) : '',
       exportOa(z),
+      z >= 0 && ZONE_DATA[z] ? (ZONE_DATA[z].fop || '') : '',
       s.dma,
       s.franchisee || '',
       s.region || '',
