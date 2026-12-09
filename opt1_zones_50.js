@@ -113,7 +113,7 @@ const OPT1_ZONE_DEFS_50 = [
  },
  {
   "name": "Seattle",
-  "oa": "Cellesha Steel",
+  "oa": "OPEN - Pac NW",
   "region": "West",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Seattle",

@@ -91,7 +91,7 @@ Zones are indexed 0–49. Zones 0–14 carry the 15 named OAs in `OAS` array ord
 | 8 | Raleigh ★ | Derron Spencer | East · Kelly Sharpe | 35.834247, -78.66652 | 85 |
 | 9 | Kansas City | Finley Klement | West · Noel Pelayo | 39.09098, -94.61312 | 92 |
 | 10 | Chicago | Sergio Villasenor | East · Kelly Sharpe | 41.99889, -87.64737 | 90 |
-| 11 | Seattle | Cellesha Steel | West · Jake Stubblefield | 47.44035, -122.30552 | 94 |
+| 11 | Seattle | OPEN - Pac NW | West · Jake Stubblefield | 47.44035, -122.30552 | 94 |
 | 12 | New York City | Tim King | East · Kelly Sharpe | 40.747255, -73.63967 | 94 |
 | 13 | Clarksville, TN | Michael Grant | East · Fern Reyes | 36.176553, -86.877755 | 92 |
 | 14 | Pensacola | Paul Inacio | West · Noel Pelayo | 30.432131, -87.218094 | 96 |

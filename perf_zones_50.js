@@ -150,7 +150,7 @@ const NEW_ZONE_DEFS_50_PERF = [
     "anchoredAt": "Grand Rapids"
   },
   {
-    "name": "Anchorage (New)",
+    "name": "Tacoma (New)",
     "oa": "TBD - New Hire",
     "region": "West",
     "fop": "Jake Stubblefield",
@@ -159,7 +159,8 @@ const NEW_ZONE_DEFS_50_PERF = [
     "estCount": 93,
     "weight": 96,
     "splitAxis": "mixed",
-    "anchoredAt": "Anchorage"
+    "anchoredAt": "Tacoma",
+    "note": "AK/Guam/Saipan stores stay on this zone's roster but are serviced far less frequently than the WA/OR stores; OA is based in the Seattle/Tacoma area, not Anchorage."
   },
   {
     "name": "Portland ME (New)",
@@ -380,9 +381,9 @@ const NEW_TBH_LOCS_50_PERF = [
     "lon": -85.6681
   },
   {
-    "name": "Anchorage (New)",
-    "lat": 61.2181,
-    "lon": -149.9003
+    "name": "Tacoma (New)",
+    "lat": 47.2529,
+    "lon": -122.4443
   },
   {
     "name": "Portland ME (New)",
