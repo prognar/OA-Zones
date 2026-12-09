@@ -116,12 +116,12 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
     <div id="mode-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
       <button class="topbtn" id="mode-btn-15" onclick="switchMode(15)" style="border:0;border-radius:0">15 Zones</button>
       <button class="topbtn" id="mode-btn-24" onclick="switchMode(24)" style="border:0;border-radius:0;background:#1a6b3c">24 Zones</button>
-      <button class="topbtn" id="mode-btn-50" onclick="switchMode(50)" style="border:0;border-radius:0">50 Zones</button>
+      <button class="topbtn" id="mode-btn-50" onclick="switchMode(50)" style="border:0;border-radius:0">47 Zones</button>
     </div>
     <div id="config-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
       <button class="topbtn" id="cfg-btn-original" onclick="switchConfig('original')" style="border:0;border-radius:0;background:#1a6b3c">Option 1</button>
       <button class="topbtn" id="cfg-btn-experimental" onclick="switchConfig('experimental')" style="border:0;border-radius:0">Option 2</button>
-      <button class="topbtn" id="cfg-btn-opt3" onclick="switchConfig('opt3')" style="border:0;border-radius:0;display:none" title="50-zone only - new centroid set from OAs.xlsx '50 Zone Final'">Option 3</button><button class="topbtn" id="cfg-btn-opt4" onclick="switchConfig('opt4')" style="border:0;border-radius:0;display:none" title="50-zone only - Option 3 with Charlotte East replaced by Baltimore, MD">Option 4</button><button class="topbtn" id="cfg-btn-opt5" onclick="switchConfig('opt5')" style="border:0;border-radius:0;display:none" title="48 zones - Option 4 without Phoenix East, St. Louis North/South collapsed into one St. Louis zone">Option 5</button>
+      <button class="topbtn" id="cfg-btn-opt3" onclick="switchConfig('opt3')" style="border:0;border-radius:0;display:none" title="50-zone only - new centroid set from OAs.xlsx '50 Zone Final'">Option 3</button><button class="topbtn" id="cfg-btn-opt4" onclick="switchConfig('opt4')" style="border:0;border-radius:0;display:none" title="50-zone only - Option 3 with Charlotte East replaced by Baltimore, MD">Option 4</button><button class="topbtn" id="cfg-btn-opt5" onclick="switchConfig('opt5')" style="border:0;border-radius:0;display:none" title="47 zones - Option 4 without Phoenix East and Grand Rapids, one St. Louis zone, Minneapolis + Omaha/Des Moines">Option 5</button>
     </div>
     <button class="topbtn primary" onclick="activateAllPending()" title="Activate all 24 zones">▶ Activate All</button>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa">
@@ -193,7 +193,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
 
     <div style="display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid #333;padding-bottom:8px">
       <button class="topbtn" id="cfg-tab-24" onclick="switchConfigTab(24)" style="background:#1a6b3c">24-Zone Mode</button>
-      <button class="topbtn" id="cfg-tab-50" onclick="switchConfigTab(50)">50-Zone Mode</button>
+      <button class="topbtn" id="cfg-tab-50" onclick="switchConfigTab(50)">47-Zone Mode</button>
     </div>
 
     <div id="cfg-tab-content-24">
@@ -613,8 +613,9 @@ function buildZoneData50Opt4() {
 function buildTbhInit50Opt4() {
   return (typeof OPT4_TBH_LOCS_50 !== 'undefined') ? OPT4_TBH_LOCS_50.map(x => ({...x})) : [];
 }
-// Option 5: Option 4 with St. Louis North/South collapsed into one zone -> 49
-// zones (gen_opt5_50.py -> opt5_zones_50.js). Still shown under the 50-zone view.
+// Option 5: Option 4 minus Phoenix East and Grand Rapids, St. Louis North/South
+// merged, Minneapolis split into Minneapolis + Omaha/Des Moines -> 47 zones
+// (gen_opt5_50.py -> opt5_zones_50.js). Still shown under the 50-zone view.
 function buildZoneData50Opt5() {
   return (typeof OPT5_ZONE_DEFS_50 !== 'undefined') ? OPT5_ZONE_DEFS_50.map(z => ({name: z.name, oa: z.oa, region: z.region, fop: z.fop})) : [];
 }
@@ -726,9 +727,9 @@ function switchMode(mode) {
   cur.tbhLocs = tbhLocs;
 
   CURRENT_MODE = mode;
-  // 24-zone mode only offers Option 2; 50-zone mode offers Options 3 and 4.
+  // 24-zone mode only offers Option 2; the 50-zone slot (shown as 47 Zones) only offers Option 5.
   if (mode === 24) ACTIVE_CONFIG = 'experimental';
-  else if (mode === 50 && ACTIVE_CONFIG !== 'opt4' && ACTIVE_CONFIG !== 'opt5') ACTIVE_CONFIG = 'opt3';
+  else if (mode === 50) ACTIVE_CONFIG = 'opt5';
   const m = MODES[mode];
   NUM_ZONES = m.numZones;
   TBH_COUNT = m.tbhCount;
@@ -795,8 +796,8 @@ function switchConfig(name) {
   if (name === ACTIVE_CONFIG) return;
   if (CURRENT_MODE === 24 && name !== 'experimental') return; // 24-zone mode only offers Option 2
   const is50Opt = (name === 'opt3' || name === 'opt4' || name === 'opt5');
-  if (CURRENT_MODE === 50 && !is50Opt) return; // 50-zone mode only offers Options 3 and 4
-  if (is50Opt && CURRENT_MODE !== 50) return; // Options 3/4 only exist in 50-zone mode
+  if (CURRENT_MODE === 50 && name !== 'opt5') return; // the 47-zone view only offers Option 5
+  if (is50Opt && CURRENT_MODE !== 50) return; // Options 3/4/5 only exist in the 47-zone view
   if (!is50Opt && !ZONE_CONFIGS[name]) return;
   if (CURRENT_MODE === 15) return; // 15-zone view is a single historical alignment
   ACTIVE_CONFIG = name;
@@ -884,7 +885,7 @@ function updateConfigUI() {
     const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
     o3Btn.textContent = optionLabel(CURRENT_MODE, 'opt3');
     o3Btn.style.cssText = ACTIVE_CONFIG === 'opt3' ? on : off;
-    o3Btn.style.display = CURRENT_MODE === 50 ? '' : 'none';
+    o3Btn.style.display = 'none';
   }
   const o4Btn = document.getElementById('cfg-btn-opt4');
   if (o4Btn) {
@@ -892,7 +893,7 @@ function updateConfigUI() {
     const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
     o4Btn.textContent = optionLabel(CURRENT_MODE, 'opt4');
     o4Btn.style.cssText = ACTIVE_CONFIG === 'opt4' ? on : off;
-    o4Btn.style.display = CURRENT_MODE === 50 ? '' : 'none';
+    o4Btn.style.display = 'none';
   }
   const o5Btn = document.getElementById('cfg-btn-opt5');
   if (o5Btn) {
@@ -911,6 +912,7 @@ function updateConfigUI() {
     m15.style.cssText = CURRENT_MODE === 15 ? on : off;
     m24.style.cssText = CURRENT_MODE === 24 ? on : off;
     m50.style.cssText = CURRENT_MODE === 50 ? on : off;
+    if (typeof OPT5_ZONE_DEFS_50 !== 'undefined') m50.textContent = `${OPT5_ZONE_DEFS_50.length} Zones`;
   }
   const oBtnEl = document.getElementById('cfg-btn-original');
   const eBtnEl = document.getElementById('cfg-btn-experimental');
