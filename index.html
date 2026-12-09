@@ -128,7 +128,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
       <input type="checkbox" id="toggle-dots" checked onchange="redrawMap()"> Dots
     </label>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa">
-      <input type="checkbox" id="toggle-zones" onchange="toggleTerritoryOverlay('toggle-zones')"> Zones
+      <input type="checkbox" id="toggle-zones" checked onchange="toggleTerritoryOverlay('toggle-zones')"> Zones
     </label>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa" title="Shade the map by franchisee territory (nearest store's franchisee). Dots keep their zone colors.">
       <input type="checkbox" id="toggle-fran" onchange="toggleTerritoryOverlay('toggle-fran')"> Franchisees
@@ -673,10 +673,10 @@ function getTarget50ZoneRaw(storeId) {
 // from store geography) get the most-distant colors - fixes look-alike neighbours
 // such as Minneapolis/Minneapolis 2, Buffalo/Albany, Salt Lake City/Sacramento.
 const zoneColors50 = [
-  "#1b981b","#e81aff","#1affba","#f3c968","#00b26b",
+  "#1b981b","#e81aff","#39ff14","#f3c968","#00b26b",
   "#0000b2","#ff1aa3","#68f3e5","#1aff1a","#6d288a",
   "#ffd11a","#a274e7","#c4e774","#f368c9","#e79774",
-  "#8a5928","#34a5b2","#2bee65","#8a00e6","#288a6d",
+  "#8a5928","#d7191c","#2bee65","#8a00e6","#288a6d",
   "#ff1ad1","#8a2832","#a0ee2b","#ff751a","#1ad1ff",
   "#0036b2","#1a1aff","#680da5","#b2b200","#b20012",
   "#286d8a","#a50d96","#ffa31a","#72981b","#8a8128",
