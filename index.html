@@ -128,7 +128,10 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
       <input type="checkbox" id="toggle-dots" checked onchange="redrawMap()"> Dots
     </label>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa">
-      <input type="checkbox" id="toggle-zones" onchange="redrawMap()"> Zones
+      <input type="checkbox" id="toggle-zones" onchange="toggleTerritoryOverlay('toggle-zones')"> Zones
+    </label>
+    <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa" title="Shade the map by franchisee territory (nearest store's franchisee). Dots keep their zone colors.">
+      <input type="checkbox" id="toggle-fran" onchange="toggleTerritoryOverlay('toggle-fran')"> Franchisees
     </label>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa">
       <input type="checkbox" id="toggle-oa" checked onchange="redrawMap()"> Zone/OA
@@ -2172,6 +2175,62 @@ function updateStateSVG() {
   svg.selectAll('.state-border').attr('d', pg);
 }
 
+// ===== FRANCHISEE TERRITORY OVERLAY =====
+// Franchisees get a stable index (alphabetical) and a distinct color spread by
+// the golden angle, so neighbouring territories rarely look alike.
+let FRAN_LIST = null, FRAN_IDX = null;
+function buildFranIndex() {
+  FRAN_LIST = [...new Set(STORES.map(s => s.franchisee || '(none)'))].sort();
+  FRAN_IDX = new Map(FRAN_LIST.map((f, i) => [f, i]));
+}
+function franIndex(s) {
+  if (!FRAN_IDX) buildFranIndex();
+  return FRAN_IDX.get(s.franchisee || '(none)');
+}
+function franColor(k) {
+  const h = (k * 137.508) % 360;
+  const l = 48 + (k % 3) * 8;
+  return `hsl(${h.toFixed(1)}, 70%, ${l}%)`;
+}
+function toggleTerritoryOverlay(id) {
+  // Zones and Franchisees shade the same pixels - show one at a time.
+  const other = id === 'toggle-zones' ? 'toggle-fran' : 'toggle-zones';
+  if (document.getElementById(id).checked) {
+    const o = document.getElementById(other);
+    if (o) o.checked = false;
+  }
+  redrawMap();
+}
+function drawFranchiseeLabels(ctx) {
+  if (!FRAN_IDX) buildFranIndex();
+  const box = new Map();
+  for (let i = 0; i < STORES.length; i++) {
+    const pt = storePts[i];
+    if (!pt) continue;
+    const [x, y] = viewToScreen(pt.x, pt.y);
+    const k = franIndex(STORES[i]);
+    let b = box.get(k);
+    if (!b) { b = {x0: x, x1: x, y0: y, y1: y, sx: 0, sy: 0, n: 0}; box.set(k, b); }
+    b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x);
+    b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y);
+    b.sx += x; b.sy += y; b.n++;
+  }
+  ctx.save();
+  ctx.font = 'bold 10px system-ui, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.shadowColor = 'rgba(0,0,0,0.95)';
+  ctx.shadowBlur = 4;
+  ctx.fillStyle = '#fff';
+  for (const [k, b] of box) {
+    if (Math.hypot(b.x1 - b.x0, b.y1 - b.y0) < 90) continue; // too small to label
+    const cx = b.sx / b.n, cy = b.sy / b.n;
+    if (cx < 0 || cx > mapW || cy < 0 || cy > mapH) continue;
+    ctx.fillText(`${FRAN_LIST[k]} (${b.n})`, cx, cy);
+  }
+  ctx.restore();
+}
+
 function redrawMap() {
   const ctx = mapCtx;
   ctx.save();
@@ -2182,15 +2241,19 @@ function redrawMap() {
   
   const showDots = document.getElementById('toggle-dots')?.checked !== false;
   const showZonesOverlay = document.getElementById('toggle-zones')?.checked === true;
+  const showFranOverlay = !showZonesOverlay && document.getElementById('toggle-fran')?.checked === true;
+  // Territory key per store: its zone (Zones overlay) or its franchisee (Franchisees overlay).
+  const keyOf = showFranOverlay ? (i => franIndex(STORES[i])) : (i => storeZone[i]);
+  const colorOf = showFranOverlay ? (k => franColor(k)) : (k => zoneColors[k % zoneColors.length]);
   
-  // Zone territory overlay (per-store Voronoi — every pixel colored by nearest store's zone)
-  if (showZonesOverlay) {
+  // Territory overlay (per-store Voronoi — every pixel colored by nearest store's zone / franchisee)
+  if (showZonesOverlay || showFranOverlay) {
     // Build global store data, grouped by state for isolated regions
     const sp = [], sz = [], st = [];
     for (let i = 0; i < STORES.length; i++) {
       const pt = storePts[i];
       if (!pt) continue;
-      const z = storeZone[i];
+      const z = keyOf(i);
       if (z < 0) continue;
       sp.push(viewToScreen(pt.x, pt.y));
       sz.push(z);
@@ -2215,7 +2278,7 @@ function redrawMap() {
           if (local.length === 1) {
             ctx.save();
             ctx.clip(new Path2D(pg(clipFeatures)));
-            ctx.fillStyle = zoneColors[local[0].z % zoneColors.length];
+            ctx.fillStyle = colorOf(local[0].z);
             ctx.fillRect(0, 0, mapW, mapH);
             ctx.restore();
           }
@@ -2225,7 +2288,7 @@ function redrawMap() {
         const tmp = document.createElement('canvas');
         tmp.width = cols; tmp.height = rows;
         const tc = tmp.getContext('2d');
-        const grid = new Uint8Array(cols * rows);
+        const grid = new Uint16Array(cols * rows);
         const used = new Set();
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
@@ -2235,7 +2298,7 @@ function redrawMap() {
           }
         }
         for (const z of used) {
-          tc.fillStyle = zoneColors[z % zoneColors.length];
+          tc.fillStyle = colorOf(z);
           tc.beginPath();
           for (let i = 0; i < grid.length; i++) {
             if (grid[i] === z) tc.rect(i % cols, Math.floor(i / cols), 1, 1);
@@ -2243,9 +2306,24 @@ function redrawMap() {
           tc.fill();
         }
         ctx.save();
-        ctx.globalAlpha = 0.2;
+        ctx.globalAlpha = showFranOverlay ? 0.28 : 0.2;
         ctx.clip(new Path2D(pg(clipFeatures)));
         ctx.drawImage(tmp, 0, 0, mapW, mapH);
+        if (showFranOverlay) {
+          // Outline every franchisee boundary so ~95 territories stay readable.
+          ctx.globalAlpha = 0.75;
+          ctx.strokeStyle = 'rgba(20,20,30,0.9)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const v = grid[r * cols + c];
+              if (c + 1 < cols && grid[r * cols + c + 1] !== v) { ctx.moveTo((c + 1) * G, r * G); ctx.lineTo((c + 1) * G, (r + 1) * G); }
+              if (r + 1 < rows && grid[(r + 1) * cols + c] !== v) { ctx.moveTo(c * G, (r + 1) * G); ctx.lineTo((c + 1) * G, (r + 1) * G); }
+            }
+          }
+          ctx.stroke();
+        }
         ctx.restore();
       }
 
@@ -2302,6 +2380,9 @@ function redrawMap() {
   }
   
   ctx.globalAlpha = 1;
+
+  // Franchisee names, centered on each territory big enough on screen to hold one.
+  if (showFranOverlay) drawFranchiseeLabels(ctx);
   
   // Draw OA markers
   if (layerOn('toggle-oa')) {
