@@ -8,7 +8,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Los Angeles South",
   "oa": "Jiselle Medina",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Los Angeles, CA",
   "lat": 33.85976,
@@ -18,7 +18,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Phoenix West",
   "oa": "Hellen Lobaccaro",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Phoenix, AZ",
   "lat": 33.43305,
@@ -28,7 +28,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Evansville",
   "oa": "Sarah Heitz",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Evansville, IN",
   "lat": 37.975615,
@@ -38,7 +38,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "DFW West",
   "oa": "Danielle Hudson",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Fort Worth, TX",
   "lat": 32.744323,
@@ -48,7 +48,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Houston East",
   "oa": "AKM Shaju",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Houston, TX",
   "lat": 29.524448,
@@ -58,7 +58,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Tampa",
   "oa": "Dustin Patton",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Tampa, FL",
   "lat": 27.972561,
@@ -68,7 +68,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Atlanta West",
   "oa": "Jesse White",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Atlanta, GA",
   "lat": 33.772114,
@@ -78,7 +78,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Columbus",
   "oa": "Kathleen Basbagill",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Columbus, OH",
   "lat": 40.292269,
@@ -88,7 +88,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Raleigh West",
   "oa": "Derron Spencer",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Raleigh, NC",
   "lat": 35.834247,
@@ -98,7 +98,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Kansas City",
   "oa": "Finley Klement",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Kansas City, MO",
   "lat": 39.09098,
@@ -108,7 +108,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Chicago West",
   "oa": "Sergio Villasenor",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Chicago, IL",
   "lat": 41.99889,
@@ -118,7 +118,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Seattle",
   "oa": "OPEN - Seattle",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Seattle, WA",
   "lat": 47.44035,
@@ -128,7 +128,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "New York City",
   "oa": "Tim King",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Minneola, NY",
   "lat": 40.747255,
@@ -138,7 +138,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Nashville",
   "oa": "Michael Grant",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Nashville, TN",
   "lat": 36.176553,
@@ -148,7 +148,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Pensacola",
   "oa": "Paul Inacio",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Pensacola, FL",
   "lat": 30.432131,
@@ -158,7 +158,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "St. Louis",
   "oa": "Stanton Hughes",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "St. Louis, MO",
   "lat": 38.748358,
@@ -168,7 +168,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Denver",
   "oa": "Emily Curry",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Denver, CO",
   "lat": 39.856151,
@@ -178,7 +178,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Jacksonville",
   "oa": "Victoria Viera",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Jacksonville, FL",
   "lat": 30.491552,
@@ -188,7 +188,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "DC",
   "oa": "OPEN - Appalachia",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Washington DC",
   "lat": 38.898553,
@@ -198,7 +198,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Charlotte West",
   "oa": "OPEN - Carolinas West",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Charlotte, NC",
   "lat": 35.21461,
@@ -208,7 +208,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Minneapolis",
   "oa": "Sidney Sohre",
-  "region": "East",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Minneapolis, MN",
   "lat": 44.883872,
@@ -218,7 +218,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Northern California",
   "oa": "OPEN - NorCal",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Sacramento, CA",
   "lat": 38.66067,
@@ -228,7 +228,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "San Antonio",
   "oa": "Rick Torres",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "San Antonio, TX",
   "lat": 29.557058,
@@ -238,7 +238,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "DFW East",
   "oa": "Michael Waki",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Dallas, TX",
   "lat": 33.003285,
@@ -248,7 +248,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Salt Lake City",
   "oa": "Carl Faulk",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Salt Lake City, UT",
   "lat": 40.761645,
@@ -258,7 +258,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Atlanta East",
   "oa": "Drea Fallin",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Atlanta, GA",
   "lat": 33.772114,
@@ -268,7 +268,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Los Angeles North",
   "oa": "OPEN - LA",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Los Angeles, CA",
   "lat": 34.205335,
@@ -278,7 +278,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Boise",
   "oa": "OPEN - Boise",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Boise, ID",
   "lat": 43.60304,
@@ -288,7 +288,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Oklahoma City",
   "oa": "OPEN - OKC West",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Oklahoma City, OK",
   "lat": 35.457119,
@@ -298,7 +298,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Houston West",
   "oa": "Roland Martinez",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Houston, TX",
   "lat": 29.959555,
@@ -308,7 +308,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Las Vegas",
   "oa": "Herb Aliga",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "New FOP West",
   "anchoredAt": "Las Vegas, NV",
   "lat": 36.210253,
@@ -318,7 +318,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Detroit",
   "oa": "OPEN - Detroit",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Detroit, MI",
   "lat": 42.370486,
@@ -328,7 +328,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Cleveland",
   "oa": "OPEN - Cleveland",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Cleveland, OH",
   "lat": 41.489297,
@@ -338,7 +338,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Kansas City East",
   "oa": "OPEN - Kansas City",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Kansas City, MO",
   "lat": 39.172665,
@@ -348,7 +348,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Austin",
   "oa": "OPEN - Austin",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Austin, TX",
   "lat": 30.29041,
@@ -358,7 +358,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Shreveport",
   "oa": "OPEN - Shreveport",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Shreveport, LA",
   "lat": 32.504325,
@@ -368,7 +368,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Baton Rouge/New Orleans",
   "oa": "OPEN - Baton Rouge",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Noel Pelayo",
   "anchoredAt": "Baton Rouge, LA",
   "lat": 30.462561,
@@ -378,7 +378,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Memphis",
   "oa": "OPEN - Memphis",
-  "region": "East",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Memphis, TN",
   "lat": 35.150302,
@@ -388,7 +388,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Buffalo",
   "oa": "OPEN - Buffalo",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Buffalo, NY",
   "lat": 42.909088,
@@ -398,7 +398,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Chicago East",
   "oa": "OPEN - Chicago",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Chicago, IL",
   "lat": 41.99889,
@@ -408,7 +408,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Cincinnati",
   "oa": "OPEN - Cincinnati",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Kelly Sharpe",
   "anchoredAt": "Cincinnati, OH",
   "lat": 39.11516,
@@ -418,7 +418,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Greenville",
   "oa": "OPEN - Greenville",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Greenville, SC",
   "lat": 34.853748,
@@ -428,7 +428,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Baltimore",
   "oa": "OPEN - Baltimore",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Baltimore, MD",
   "lat": 39.320355,
@@ -438,7 +438,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Miami",
   "oa": "OPEN - Miami",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "Fern Reyes",
   "anchoredAt": "Miami, FL",
   "lat": 25.79692,
@@ -448,7 +448,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Omaha/Des Moines",
   "oa": "OPEN - Omaha/Des Moines",
-  "region": "West",
+  "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
   "anchoredAt": "Omaha, NE",
   "lat": 41.262843,
@@ -458,7 +458,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Albany NY",
   "oa": "OPEN - Albany NY",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Albany, NY",
   "lat": 42.64851,
@@ -468,7 +468,7 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Raleigh East",
   "oa": "OPEN - Raleigh",
-  "region": "East",
+  "region": "East - Belly Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Raleigh, NC",
   "lat": 35.783887,
