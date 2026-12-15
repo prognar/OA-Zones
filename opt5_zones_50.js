@@ -16,7 +16,7 @@ const OPT5_ZONE_DEFS_50 = [
   "estCount": 127
  },
  {
-  "name": "Phoenix West",
+  "name": "Phoenix",
   "oa": "Hellen Lobaccaro",
   "region": "West - Colin Jefferson",
   "fop": "New FOP West",
@@ -96,7 +96,7 @@ const OPT5_ZONE_DEFS_50 = [
   "estCount": 114
  },
  {
-  "name": "Kansas City",
+  "name": "Kansas City West",
   "oa": "Finley Klement",
   "region": "West - Colin Jefferson",
   "fop": "Jake Stubblefield",
@@ -196,8 +196,8 @@ const OPT5_ZONE_DEFS_50 = [
   "estCount": 72
  },
  {
-  "name": "Charlotte West",
-  "oa": "OPEN - Carolinas West",
+  "name": "Charlotte",
+  "oa": "OPEN - Charlotte",
   "region": "East - Betty Olvera",
   "fop": "New FOP East",
   "anchoredAt": "Charlotte, NC",
@@ -378,8 +378,8 @@ const OPT5_ZONE_DEFS_50 = [
  {
   "name": "Memphis",
   "oa": "OPEN - Memphis",
-  "region": "West - Colin Jefferson",
-  "fop": "Jake Stubblefield",
+  "region": "East - Betty Olvera",
+  "fop": "Fern Reyes",
   "anchoredAt": "Memphis, TN",
   "lat": 35.150302,
   "lon": -90.020771,
@@ -389,7 +389,7 @@ const OPT5_ZONE_DEFS_50 = [
   "name": "Buffalo",
   "oa": "OPEN - Buffalo",
   "region": "East - Betty Olvera",
-  "fop": "New FOP East",
+  "fop": "Kelly Sharpe",
   "anchoredAt": "Buffalo, NY",
   "lat": 42.909088,
   "lon": -78.797054,
@@ -499,7 +499,7 @@ const OPT5_TBH_LOCS_50 = [
   "lon": -77.024883
  },
  {
-  "name": "OPEN - Carolinas West",
+  "name": "OPEN - Charlotte",
   "lat": 35.21461,
   "lon": -80.34214100000001
  },
