@@ -116,7 +116,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
     <div id="mode-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
       <button class="topbtn" id="mode-btn-15" onclick="switchMode(15)" style="border:0;border-radius:0">15 Zones</button>
       <button class="topbtn" id="mode-btn-24" onclick="switchMode(24)" style="border:0;border-radius:0;background:#1a6b3c">24 Zones</button>
-      <button class="topbtn" id="mode-btn-50" onclick="switchMode(50)" style="border:0;border-radius:0">47 Zones</button>
+      <button class="topbtn" id="mode-btn-50" onclick="switchMode(50)" style="border:0;border-radius:0">50 Zones</button>
     </div>
     <div id="config-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
       <button class="topbtn" id="cfg-btn-original" onclick="switchConfig('original')" style="border:0;border-radius:0;background:#1a6b3c">Option 1</button>
@@ -742,9 +742,9 @@ function switchMode(mode) {
   cur.tbhLocs = tbhLocs;
 
   CURRENT_MODE = mode;
-  // 24-zone mode only offers Option 2; the 50-zone slot (shown as 47 Zones) only offers Option 5.
+  // 24-zone mode only offers Option 2; the 50-zone slot only offers Option 6.
   if (mode === 24) ACTIVE_CONFIG = 'experimental';
-  else if (mode === 50) ACTIVE_CONFIG = 'opt5';
+  else if (mode === 50) ACTIVE_CONFIG = 'opt6';
   const m = MODES[mode];
   NUM_ZONES = m.numZones;
   TBH_COUNT = m.tbhCount;
@@ -813,7 +813,7 @@ function switchConfig(name) {
   if (name === ACTIVE_CONFIG) return;
   if (CURRENT_MODE === 24 && name !== 'experimental') return; // 24-zone mode only offers Option 2
   const is50Opt = (name === 'opt3' || name === 'opt4' || name === 'opt5' || name === 'opt6');
-  if (CURRENT_MODE === 50 && name !== 'opt5' && name !== 'opt6') return; // the 50-zone view offers Options 5 and 6
+  if (CURRENT_MODE === 50 && name !== 'opt6') return; // the 50-zone view offers Option 6 only
   if (is50Opt && CURRENT_MODE !== 50) return; // Options 3/4/5 only exist in the 47-zone view
   if (!is50Opt && !ZONE_CONFIGS[name]) return;
   if (CURRENT_MODE === 15) return; // 15-zone view is a single historical alignment
@@ -919,7 +919,7 @@ function updateConfigUI() {
     const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
     o5Btn.textContent = optionLabel(CURRENT_MODE, 'opt5');
     o5Btn.style.cssText = ACTIVE_CONFIG === 'opt5' ? on : off;
-    o5Btn.style.display = CURRENT_MODE === 50 ? '' : 'none';
+    o5Btn.style.display = 'none';
   }
   const o6Btn = document.getElementById('cfg-btn-opt6');
   if (o6Btn) {
@@ -938,7 +938,7 @@ function updateConfigUI() {
     m15.style.cssText = CURRENT_MODE === 15 ? on : off;
     m24.style.cssText = CURRENT_MODE === 24 ? on : off;
     m50.style.cssText = CURRENT_MODE === 50 ? on : off;
-    m50.textContent = '47/50 Zones';
+    m50.textContent = '50 Zones';
   }
   const oBtnEl = document.getElementById('cfg-btn-original');
   const eBtnEl = document.getElementById('cfg-btn-experimental');
