@@ -121,7 +121,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
     <div id="config-toggle" style="display:flex;gap:2px;border:1px solid #555;border-radius:6px;overflow:hidden">
       <button class="topbtn" id="cfg-btn-original" onclick="switchConfig('original')" style="border:0;border-radius:0;background:#1a6b3c">Option 1</button>
       <button class="topbtn" id="cfg-btn-experimental" onclick="switchConfig('experimental')" style="border:0;border-radius:0">Option 2</button>
-      <button class="topbtn" id="cfg-btn-opt3" onclick="switchConfig('opt3')" style="border:0;border-radius:0;display:none" title="50-zone only - new centroid set from OAs.xlsx '50 Zone Final'">Option 3</button><button class="topbtn" id="cfg-btn-opt4" onclick="switchConfig('opt4')" style="border:0;border-radius:0;display:none" title="50-zone only - Option 3 with Charlotte East replaced by Baltimore, MD">Option 4</button><button class="topbtn" id="cfg-btn-opt5" onclick="switchConfig('opt5')" style="border:0;border-radius:0;display:none" title="47 zones - Option 4 without Phoenix East and Grand Rapids, one St. Louis zone, Minneapolis + Omaha/Des Moines">Option 5</button><button class="topbtn" id="cfg-btn-opt6" onclick="switchConfig('opt6')" style="border:0;border-radius:0;display:none" title="50 zones - Option 5 plus Albuquerque, Tulsa and Madison; HI/GU/AK not counted">Option 6</button><button class="topbtn" id="cfg-btn-opt7" onclick="switchConfig('opt7')" style="border:0;border-radius:0;display:none" title="50 zones - 12-17 assignments: Option 6 plus the Atlanta East/West split and Midwest changes">Option 7</button>
+      <button class="topbtn" id="cfg-btn-opt3" onclick="switchConfig('opt3')" style="border:0;border-radius:0;display:none" title="50-zone only - new centroid set from OAs.xlsx '50 Zone Final'">Option 3</button><button class="topbtn" id="cfg-btn-opt4" onclick="switchConfig('opt4')" style="border:0;border-radius:0;display:none" title="50-zone only - Option 3 with Charlotte East replaced by Baltimore, MD">Option 4</button><button class="topbtn" id="cfg-btn-opt5" onclick="switchConfig('opt5')" style="border:0;border-radius:0;display:none" title="47 zones - Option 4 without Phoenix East and Grand Rapids, one St. Louis zone, Minneapolis + Omaha/Des Moines">Option 5</button><button class="topbtn" id="cfg-btn-opt6" onclick="switchConfig('opt6')" style="border:0;border-radius:0;display:none" title="50 zones - Option 5 plus Albuquerque, Tulsa and Madison; HI/GU/AK not counted">Option 6</button><button class="topbtn" id="cfg-btn-opt7" onclick="switchConfig('opt7')" style="border:0;border-radius:0;display:none" title="50 zones - 12-17 assignments: Option 6 plus the Atlanta East/West split and Midwest changes">Option 7</button><button class="topbtn" id="cfg-btn-opt8" onclick="switchConfig('opt8')" style="border:0;border-radius:0;display:none" title="30 zones - built from the 24-zone map: NorCal's slot moves to Las Vegas, plus 6 new centroids (Salt Lake City, Atlanta East, Chicago East, Houston West, Oklahoma City, Cleveland); zones balanced to 126-186 stores by moving whole border Areas">Option 8</button>
     </div>
     <button class="topbtn primary" onclick="activateAllPending()" title="Activate all 24 zones">▶ Activate All</button>
     <label class="top-toggle" style="font-size:11px;cursor:pointer;display:flex;align-items:center;gap:3px;color:#aaa">
@@ -330,7 +330,7 @@ body{font-family:system-ui,-apple-system,sans-serif;background:#111;color:#e0e0e
 <script src="new_zones_50.js"></script>
 <script src="opt1_zones_50.js"></script>
 <script src="perf_zones_50.js"></script>
-<script src="opt3_zones_50.js"></script><script src="opt4_zones_50.js"></script><script src="opt5_zones_50.js"></script><script src="opt6_zones_50.js"></script><script src="opt7_zones_50.js"></script><script src="zones_15.js"></script>
+<script src="opt3_zones_50.js"></script><script src="opt4_zones_50.js"></script><script src="opt5_zones_50.js"></script><script src="opt6_zones_50.js"></script><script src="opt7_zones_50.js"></script><script src="opt8_zones_30.js"></script><script src="zones_15.js"></script>
 <script>
 // ===== OA DATA =====
 const OAS = [
@@ -637,6 +637,21 @@ function buildZoneData50Opt7() {
 function buildTbhInit50Opt7() {
   return (typeof OPT7_TBH_LOCS_50 !== 'undefined') ? OPT7_TBH_LOCS_50.map(x => ({...x})) : [];
 }
+// Option 8: "get to 30 first" - built from the 24-zone map (NorCal's slot moves to
+// Las Vegas) plus 6 new centroids that take only Areas closer to them; twin metros
+// split their parent zone east/west (gen_opt8_30.py -> opt8_zones_30.js). 30 zones.
+// Per-zone `color` in an option's zone defs overrides the shared palette slot.
+function withColorOverrides(base, defs) {
+  const c = base.slice();
+  (defs || []).forEach((d, i) => { if (d.color) c[i] = d.color; });
+  return c;
+}
+function buildZoneData50Opt8() {
+  return (typeof OPT8_ZONE_DEFS_30 !== 'undefined') ? OPT8_ZONE_DEFS_30.map(z => ({name: z.name, oa: z.oa, region: z.region, fop: z.fop})) : [];
+}
+function buildTbhInit50Opt8() {
+  return (typeof OPT8_TBH_LOCS_30 !== 'undefined') ? OPT8_TBH_LOCS_30.map(x => ({...x})) : [];
+}
 // Store ids re-issued in ALIGN_DIM_V1 (same location, new id): older zone maps
 // are keyed by the old id, so fall back to it when the new id isn't found.
 const STORE_OLD_ID = (() => {
@@ -652,6 +667,12 @@ function getTarget15Zone(storeId) { return withOldId(getTarget15ZoneRaw, storeId
 function getTarget24Zone(storeId) { return withOldId(getTarget24ZoneRaw, storeId); }
 function getTarget50Zone(storeId) { return withOldId(getTarget50ZoneRaw, storeId); }
 function getTarget50ZoneRaw(storeId) {
+  if (ACTIVE_CONFIG === 'opt8') {
+    if (typeof OPT8_ZONES_30 !== 'undefined' && OPT8_ZONES_30[storeId] !== undefined) {
+      return OPT8_ZONES_30[storeId];
+    }
+    return -1;
+  }
   if (ACTIVE_CONFIG === 'opt7') {
     if (typeof OPT7_ZONES_50 !== 'undefined' && OPT7_ZONES_50[storeId] !== undefined) {
       return OPT7_ZONES_50[storeId];
@@ -722,6 +743,7 @@ function buildMode50() {
     zoneDataOpt5: buildZoneData50Opt5(), tbhInitOpt5: buildTbhInit50Opt5(),
     zoneDataOpt6: buildZoneData50Opt6(), tbhInitOpt6: buildTbhInit50Opt6(),
     zoneDataOpt7: buildZoneData50Opt7(), tbhInitOpt7: buildTbhInit50Opt7(),
+    zoneDataOpt8: buildZoneData50Opt8(), tbhInitOpt8: buildTbhInit50Opt8(),
     zoneColors: zoneColors50,
     targetMin: 80, targetMax: 115, strongBonus: 20,
     storeZone: null, tbhLocs: null,
@@ -768,10 +790,11 @@ function switchMode(mode) {
   const useOpt5 = (mode === 50 && ACTIVE_CONFIG === 'opt5');
   const useOpt6 = (mode === 50 && ACTIVE_CONFIG === 'opt6');
   const useOpt7 = (mode === 50 && ACTIVE_CONFIG === 'opt7');
-  ZONE_DATA = useOpt7 ? m.zoneDataOpt7 : useOpt6 ? m.zoneDataOpt6 : useOpt5 ? m.zoneDataOpt5 : useOpt4 ? m.zoneDataOpt4 : (useOpt3 ? m.zoneDataOpt3 : (usePerf ? m.zoneDataPerf : m.zoneData));
-  const chosenTbhInit = useOpt7 ? m.tbhInitOpt7 : useOpt6 ? m.tbhInitOpt6 : useOpt5 ? m.tbhInitOpt5 : useOpt4 ? m.tbhInitOpt4 : (useOpt3 ? m.tbhInitOpt3 : (usePerf ? m.tbhInitPerf : m.tbhInit));
+  const useOpt8 = (mode === 50 && ACTIVE_CONFIG === 'opt8');
+  ZONE_DATA = useOpt8 ? m.zoneDataOpt8 : useOpt7 ? m.zoneDataOpt7 : useOpt6 ? m.zoneDataOpt6 : useOpt5 ? m.zoneDataOpt5 : useOpt4 ? m.zoneDataOpt4 : (useOpt3 ? m.zoneDataOpt3 : (usePerf ? m.zoneDataPerf : m.zoneData));
+  const chosenTbhInit = useOpt8 ? m.tbhInitOpt8 : useOpt7 ? m.tbhInitOpt7 : useOpt6 ? m.tbhInitOpt6 : useOpt5 ? m.tbhInitOpt5 : useOpt4 ? m.tbhInitOpt4 : (useOpt3 ? m.tbhInitOpt3 : (usePerf ? m.tbhInitPerf : m.tbhInit));
   if (mode === 50) { NUM_ZONES = ZONE_DATA.length; TBH_COUNT = NUM_ZONES - 15; }
-  zoneColors = m.zoneColors;
+  zoneColors = useOpt8 ? withColorOverrides(m.zoneColors, OPT8_ZONE_DEFS_30) : m.zoneColors;
   tbhLocs = chosenTbhInit.map(x => ({...x}));
   m.tbhLocs = tbhLocs;
 
@@ -805,7 +828,7 @@ function switchMode(mode) {
   rebuildMarkers();
   render();
   renderTransitionTable();
-  const modeLabel = mode === 50 ? (useOpt7 ? '(Option 7)' : useOpt6 ? '(Option 6)' : useOpt5 ? '(Option 5)' : useOpt4 ? '(Option 4)' : useOpt3 ? '(Option 3)' : (usePerf ? '(Performance)' : '(Geographic)')) : (mode === 15 ? '(1:1 historical)' : '');
+  const modeLabel = mode === 50 ? (useOpt8 ? '(Option 8)' : useOpt7 ? '(Option 7)' : useOpt6 ? '(Option 6)' : useOpt5 ? '(Option 5)' : useOpt4 ? '(Option 4)' : useOpt3 ? '(Option 3)' : (usePerf ? '(Performance)' : '(Geographic)')) : (mode === 15 ? '(1:1 historical)' : '');
   toast(`Switched to ${NUM_ZONES}-zone ${modeLabel} view`);
 }
 
@@ -820,6 +843,7 @@ function optionLabel(mode, config) {
     if (config === 'opt5') return `Option 5 · ${typeof OPT5_ZONE_DEFS_50 !== 'undefined' ? OPT5_ZONE_DEFS_50.length : 48} zones`;
     if (config === 'opt7') return `Option 7 · ${typeof OPT7_ZONE_DEFS_50 !== 'undefined' ? OPT7_ZONE_DEFS_50.length : 50} zones`;
     if (config === 'opt6') return `Option 6 · ${typeof OPT6_ZONE_DEFS_50 !== 'undefined' ? OPT6_ZONE_DEFS_50.length : 50} zones`;
+    if (config === 'opt8') return `Option 8 · ${typeof OPT8_ZONE_DEFS_30 !== 'undefined' ? OPT8_ZONE_DEFS_30.length : 30} zones`;
     return config === 'experimental' ? 'Option 2 · Performance' : 'Option 1 · Geographic';
   }
   return config === 'experimental' ? 'Option 2 · Manual' : 'Option 1 · Original';
@@ -828,8 +852,8 @@ function optionLabel(mode, config) {
 function switchConfig(name) {
   if (name === ACTIVE_CONFIG) return;
   if (CURRENT_MODE === 24 && name !== 'experimental') return; // 24-zone mode only offers Option 2
-  const is50Opt = (name === 'opt3' || name === 'opt4' || name === 'opt5' || name === 'opt6' || name === 'opt7');
-  if (CURRENT_MODE === 50 && name !== 'opt6' && name !== 'opt7') return; // the 50-zone view offers Options 6 and 7
+  const is50Opt = (name === 'opt3' || name === 'opt4' || name === 'opt5' || name === 'opt6' || name === 'opt7' || name === 'opt8');
+  if (CURRENT_MODE === 50 && name !== 'opt6' && name !== 'opt7' && name !== 'opt8') return; // the 50-zone view offers Options 6, 7 and 8
   if (is50Opt && CURRENT_MODE !== 50) return; // Options 3/4/5 only exist in the 47-zone view
   if (!is50Opt && !ZONE_CONFIGS[name]) return;
   if (CURRENT_MODE === 15) return; // 15-zone view is a single historical alignment
@@ -844,12 +868,14 @@ function switchConfig(name) {
     const useOpt5 = (name === 'opt5');
     const useOpt6 = (name === 'opt6');
     const useOpt7 = (name === 'opt7');
-    ZONE_DATA = useOpt7 ? m.zoneDataOpt7 : useOpt6 ? m.zoneDataOpt6 : useOpt5 ? m.zoneDataOpt5 : useOpt4 ? m.zoneDataOpt4 : (useOpt3 ? m.zoneDataOpt3 : (usePerf ? m.zoneDataPerf : m.zoneData));
-    TBH_INIT = useOpt7 ? m.tbhInitOpt7 : useOpt6 ? m.tbhInitOpt6 : useOpt5 ? m.tbhInitOpt5 : useOpt4 ? m.tbhInitOpt4 : (useOpt3 ? m.tbhInitOpt3 : (usePerf ? m.tbhInitPerf : m.tbhInit));
+    const useOpt8 = (name === 'opt8');
+    ZONE_DATA = useOpt8 ? m.zoneDataOpt8 : useOpt7 ? m.zoneDataOpt7 : useOpt6 ? m.zoneDataOpt6 : useOpt5 ? m.zoneDataOpt5 : useOpt4 ? m.zoneDataOpt4 : (useOpt3 ? m.zoneDataOpt3 : (usePerf ? m.zoneDataPerf : m.zoneData));
+    TBH_INIT = useOpt8 ? m.tbhInitOpt8 : useOpt7 ? m.tbhInitOpt7 : useOpt6 ? m.tbhInitOpt6 : useOpt5 ? m.tbhInitOpt5 : useOpt4 ? m.tbhInitOpt4 : (useOpt3 ? m.tbhInitOpt3 : (usePerf ? m.tbhInitPerf : m.tbhInit));
     keepTogetherDmas = [];
     boundaryOverrides = [];
     protectedStores = new Set();
     NUM_ZONES = ZONE_DATA.length; TBH_COUNT = NUM_ZONES - 15;
+    zoneColors = useOpt8 ? withColorOverrides(m.zoneColors, OPT8_ZONE_DEFS_30) : m.zoneColors;
     tbhLocs = TBH_INIT.map(x => ({...x}));
     m.tbhLocs = tbhLocs;
     activeZones = new Set(Array.from({length: NUM_ZONES}, (_, i) => i));
@@ -862,7 +888,7 @@ function switchConfig(name) {
     rebuildMarkers();
     render();
     renderTransitionTable();
-    toast(`Switched to ${NUM_ZONES}-zone ${useOpt7 ? 'Option 7' : useOpt6 ? 'Option 6' : useOpt5 ? 'Option 5' : useOpt4 ? 'Option 4' : useOpt3 ? 'Option 3' : (usePerf ? 'Performance' : 'Geographic')} zones`);
+    toast(`Switched to ${NUM_ZONES}-zone ${useOpt8 ? 'Option 8' : useOpt7 ? 'Option 7' : useOpt6 ? 'Option 6' : useOpt5 ? 'Option 5' : useOpt4 ? 'Option 4' : useOpt3 ? 'Option 3' : (usePerf ? 'Performance' : 'Geographic')} zones`);
     return;
   }
 
@@ -953,6 +979,14 @@ function updateConfigUI() {
     o7Btn.textContent = optionLabel(CURRENT_MODE, 'opt7');
     o7Btn.style.cssText = ACTIVE_CONFIG === 'opt7' ? on : off;
     o7Btn.style.display = (CURRENT_MODE === 50 && typeof OPT7_ZONE_DEFS_50 !== 'undefined') ? '' : 'none';
+  }
+  const o8Btn = document.getElementById('cfg-btn-opt8');
+  if (o8Btn) {
+    const on = 'background:#1a6b3c;border-color:#2a8b4c;color:#fff';
+    const off = 'background:#2a2a3e;border-color:#555;color:#e0e0e0';
+    o8Btn.textContent = optionLabel(CURRENT_MODE, 'opt8');
+    o8Btn.style.cssText = ACTIVE_CONFIG === 'opt8' ? on : off;
+    o8Btn.style.display = (CURRENT_MODE === 50 && typeof OPT8_ZONE_DEFS_30 !== 'undefined') ? '' : 'none';
   }
   const m15 = document.getElementById('mode-btn-15');
   const m24 = document.getElementById('mode-btn-24');
